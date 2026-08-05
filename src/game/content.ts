@@ -1,0 +1,982 @@
+import type { CardDef, CharacterDef, EnemyDef, EventDef, PotionDef, RelicDef, TalismanDef } from './types';
+
+export const CARD_DEFS: CardDef[] = [
+  {
+    id: 'taomu_sword',
+    name: '桃木剑',
+    cost: 1,
+    type: 'attack',
+    rarity: 'starter',
+    school: '行脚',
+    description: '造成 6 点伤害。',
+    effects: [{ kind: 'damage', amount: 6 }],
+    upgrade: { name: '桃木剑+', description: '造成 9 点伤害。', effects: [{ kind: 'damage', amount: 9 }] }
+  },
+  {
+    id: 'paper_guard',
+    name: '护身符',
+    cost: 1,
+    type: 'skill',
+    rarity: 'starter',
+    school: '符箓',
+    description: '获得 5 点格挡。',
+    effects: [{ kind: 'block', amount: 5 }],
+    upgrade: { name: '护身符+', description: '获得 8 点格挡。', effects: [{ kind: 'block', amount: 8 }] }
+  },
+  {
+    id: 'breath_focus',
+    name: '凝神',
+    cost: 0,
+    type: 'skill',
+    rarity: 'starter',
+    school: '内炼',
+    description: '抽 1 张牌。',
+    effects: [{ kind: 'draw', amount: 1 }],
+    upgrade: { name: '凝神+', description: '抽 2 张牌。', effects: [{ kind: 'draw', amount: 2 }] }
+  },
+  {
+    id: 'salt_blade',
+    name: '盐刃',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '驱邪',
+    description: '造成 7 点伤害。施加 1 层易伤。',
+    effects: [
+      { kind: 'damage', amount: 7 },
+      { kind: 'applyEnemyStatus', status: 'vulnerable', amount: 1 }
+    ],
+    upgrade: { description: '造成 10 点伤害。施加 1 层易伤。', effects: [{ kind: 'damage', amount: 10 }, { kind: 'applyEnemyStatus', status: 'vulnerable', amount: 1 }] }
+  },
+  {
+    id: 'bell_strike',
+    name: '惊魂铃',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '器物',
+    description: '造成 5 点伤害。施加 2 层虚弱。',
+    effects: [{ kind: 'damage', amount: 5 }, { kind: 'applyEnemyStatus', status: 'weak', amount: 2 }],
+    upgrade: { description: '造成 7 点伤害。施加 3 层虚弱。', effects: [{ kind: 'damage', amount: 7 }, { kind: 'applyEnemyStatus', status: 'weak', amount: 3 }] }
+  },
+  {
+    id: 'thunder_token',
+    name: '雷令',
+    cost: 2,
+    type: 'attack',
+    rarity: 'common',
+    school: '雷法',
+    description: '造成 14 点伤害。',
+    effects: [{ kind: 'damage', amount: 14 }],
+    upgrade: { cost: 1, description: '造成 14 点伤害。', effects: [{ kind: 'damage', amount: 14 }] }
+  },
+  {
+    id: 'bone_pin',
+    name: '骨针',
+    cost: 0,
+    type: 'attack',
+    rarity: 'common',
+    school: '阴术',
+    description: '造成 3 点伤害。施加 2 层流血。',
+    effects: [{ kind: 'damage', amount: 3 }, { kind: 'applyEnemyStatus', status: 'bleed', amount: 2 }],
+    upgrade: { description: '造成 5 点伤害。施加 3 层流血。', effects: [{ kind: 'damage', amount: 5 }, { kind: 'applyEnemyStatus', status: 'bleed', amount: 3 }] }
+  },
+  {
+    id: 'river_dredge',
+    name: '河底捞月',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '水法',
+    description: '造成 6 点伤害。抽 1 张牌。',
+    effects: [{ kind: 'damage', amount: 6 }, { kind: 'draw', amount: 1 }],
+    upgrade: { description: '造成 8 点伤害。抽 1 张牌。', effects: [{ kind: 'damage', amount: 8 }, { kind: 'draw', amount: 1 }] }
+  },
+  {
+    id: 'lantern_swing',
+    name: '提灯照影',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '灯火',
+    description: '造成 6 点伤害。施加 2 层灼烧。',
+    effects: [{ kind: 'damage', amount: 6 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 2 }],
+    upgrade: { description: '造成 8 点伤害。施加 3 层灼烧。', effects: [{ kind: 'damage', amount: 8 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 3 }] }
+  },
+  {
+    id: 'coin_shot',
+    name: '铜钱镖',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '江湖',
+    description: '造成 4 点伤害 2 次。',
+    effects: [{ kind: 'damage', amount: 4, hits: 2 }],
+    upgrade: { description: '造成 5 点伤害 2 次。', effects: [{ kind: 'damage', amount: 5, hits: 2 }] }
+  },
+  {
+    id: 'mirror_glint',
+    name: '照妖镜光',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '器物',
+    description: '造成 8 点伤害。若敌人有负面状态，伤害更稳定。',
+    effects: [{ kind: 'damage', amount: 8 }],
+    upgrade: { description: '造成 11 点伤害。', effects: [{ kind: 'damage', amount: 11 }] }
+  },
+  {
+    id: 'corpse_rope',
+    name: '缚尸索',
+    cost: 2,
+    type: 'attack',
+    rarity: 'common',
+    school: '拘魂',
+    description: '造成 10 点伤害。施加 2 层封印。',
+    effects: [{ kind: 'damage', amount: 10 }, { kind: 'applyEnemyStatus', status: 'sealed', amount: 2 }],
+    upgrade: { description: '造成 13 点伤害。施加 2 层封印。', effects: [{ kind: 'damage', amount: 13 }, { kind: 'applyEnemyStatus', status: 'sealed', amount: 2 }] }
+  },
+  {
+    id: 'seal_slap',
+    name: '贴符',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '符箓',
+    description: '造成 5 点伤害。获得 5 点格挡。',
+    effects: [{ kind: 'damage', amount: 5 }, { kind: 'block', amount: 5 }],
+    upgrade: { description: '造成 7 点伤害。获得 7 点格挡。', effects: [{ kind: 'damage', amount: 7 }, { kind: 'block', amount: 7 }] }
+  },
+  {
+    id: 'mist_step',
+    name: '雾步',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '身法',
+    description: '获得 7 点格挡。抽 1 张牌。',
+    effects: [{ kind: 'block', amount: 7 }, { kind: 'draw', amount: 1 }],
+    upgrade: { description: '获得 10 点格挡。抽 1 张牌。', effects: [{ kind: 'block', amount: 10 }, { kind: 'draw', amount: 1 }] }
+  },
+  {
+    id: 'folded_charm',
+    name: '折纸符墙',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '符箓',
+    description: '获得 9 点格挡。',
+    effects: [{ kind: 'block', amount: 9 }],
+    upgrade: { description: '获得 12 点格挡。', effects: [{ kind: 'block', amount: 12 }] }
+  },
+  {
+    id: 'incense_screen',
+    name: '香灰屏',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '香火',
+    description: '获得 6 点格挡。获得 2 层护佑。',
+    effects: [{ kind: 'block', amount: 6 }, { kind: 'applyPlayerStatus', status: 'ward', amount: 2 }],
+    upgrade: { description: '获得 8 点格挡。获得 3 层护佑。', effects: [{ kind: 'block', amount: 8 }, { kind: 'applyPlayerStatus', status: 'ward', amount: 3 }] }
+  },
+  {
+    id: 'oracle_stick',
+    name: '解签',
+    cost: 0,
+    type: 'skill',
+    rarity: 'common',
+    school: '卜算',
+    description: '抽 2 张牌。获得 1 点能量。消耗。',
+    effects: [{ kind: 'draw', amount: 2 }, { kind: 'energy', amount: 1 }, { kind: 'exhaustSelf' }],
+    upgrade: { description: '抽 3 张牌。获得 1 点能量。消耗。', effects: [{ kind: 'draw', amount: 3 }, { kind: 'energy', amount: 1 }, { kind: 'exhaustSelf' }] }
+  },
+  {
+    id: 'rain_basin',
+    name: '雨盆',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '水法',
+    description: '获得 5 点格挡。净化 1 层负面状态。',
+    effects: [{ kind: 'block', amount: 5 }, { kind: 'cleanse', amount: 1 }],
+    upgrade: { description: '获得 8 点格挡。净化 2 层负面状态。', effects: [{ kind: 'block', amount: 8 }, { kind: 'cleanse', amount: 2 }] }
+  },
+  {
+    id: 'funeral_umbrella',
+    name: '纸伞',
+    cost: 2,
+    type: 'skill',
+    rarity: 'common',
+    school: '阴器',
+    description: '获得 16 点格挡。',
+    effects: [{ kind: 'block', amount: 16 }],
+    upgrade: { description: '获得 21 点格挡。', effects: [{ kind: 'block', amount: 21 }] }
+  },
+  {
+    id: 'swallow_breath',
+    name: '吞霞',
+    cost: 0,
+    type: 'skill',
+    rarity: 'common',
+    school: '内炼',
+    description: '获得 3 点格挡。获得 1 点能量。',
+    effects: [{ kind: 'block', amount: 3 }, { kind: 'energy', amount: 1 }],
+    upgrade: { description: '获得 6 点格挡。获得 1 点能量。', effects: [{ kind: 'block', amount: 6 }, { kind: 'energy', amount: 1 }] }
+  },
+  {
+    id: 'ash_cleanse',
+    name: '净灰',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '香火',
+    description: '净化 2 层负面状态。抽 1 张牌。',
+    effects: [{ kind: 'cleanse', amount: 2 }, { kind: 'draw', amount: 1 }],
+    upgrade: { cost: 0, description: '净化 2 层负面状态。抽 1 张牌。', effects: [{ kind: 'cleanse', amount: 2 }, { kind: 'draw', amount: 1 }] }
+  },
+  {
+    id: 'door_bar',
+    name: '门闩',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '宅术',
+    description: '获得 8 点格挡。施加自身 1 层虚弱。',
+    effects: [{ kind: 'block', amount: 8 }, { kind: 'applyPlayerStatus', status: 'weak', amount: 1 }],
+    upgrade: { description: '获得 12 点格挡。施加自身 1 层虚弱。', effects: [{ kind: 'block', amount: 12 }, { kind: 'applyPlayerStatus', status: 'weak', amount: 1 }] }
+  },
+  {
+    id: 'paper_servant',
+    name: '纸仆',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '役使',
+    description: '将 1 张狐火置入手牌。抽 1 张牌。',
+    effects: [{ kind: 'createCard', cardId: 'foxfire', count: 1, destination: 'hand' }, { kind: 'draw', amount: 1 }],
+    upgrade: { description: '将 2 张狐火置入手牌。', effects: [{ kind: 'createCard', cardId: 'foxfire', count: 2, destination: 'hand' }] }
+  },
+  {
+    id: 'foxfire',
+    name: '狐火',
+    cost: 0,
+    type: 'attack',
+    rarity: 'common',
+    school: '灯火',
+    description: '造成 4 点伤害。施加 1 层灼烧。消耗。',
+    effects: [{ kind: 'damage', amount: 4 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 1 }, { kind: 'exhaustSelf' }],
+    upgrade: { description: '造成 6 点伤害。施加 2 层灼烧。消耗。', effects: [{ kind: 'damage', amount: 6 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 2 }, { kind: 'exhaustSelf' }] }
+  },
+  {
+    id: 'yin_hook',
+    name: '阴钩',
+    cost: 1,
+    type: 'attack',
+    rarity: 'uncommon',
+    school: '拘魂',
+    description: '造成 9 点伤害。若敌人带有流血，再抽 1 张牌。',
+    effects: [{ kind: 'damage', amount: 9 }, { kind: 'draw', amount: 1 }],
+    upgrade: { description: '造成 12 点伤害。抽 1 张牌。', effects: [{ kind: 'damage', amount: 12 }, { kind: 'draw', amount: 1 }] }
+  },
+  {
+    id: 'oath_sword',
+    name: '誓剑',
+    cost: 2,
+    type: 'attack',
+    rarity: 'uncommon',
+    school: '行脚',
+    description: '造成 18 点伤害。失去 2 点生命。',
+    effects: [{ kind: 'damage', amount: 18 }, { kind: 'applyPlayerStatus', status: 'bleed', amount: 2 }],
+    upgrade: { description: '造成 24 点伤害。失去 2 点生命。', effects: [{ kind: 'damage', amount: 24 }, { kind: 'applyPlayerStatus', status: 'bleed', amount: 2 }] }
+  },
+  {
+    id: 'corpse_flame',
+    name: '尸灯',
+    cost: 2,
+    type: 'attack',
+    rarity: 'uncommon',
+    school: '灯火',
+    description: '造成 8 点伤害 2 次。施加 3 层灼烧。',
+    effects: [{ kind: 'damage', amount: 8, hits: 2 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 3 }],
+    upgrade: { description: '造成 10 点伤害 2 次。施加 4 层灼烧。', effects: [{ kind: 'damage', amount: 10, hits: 2 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 4 }] }
+  },
+  {
+    id: 'tablet_crack',
+    name: '裂碑',
+    cost: 2,
+    type: 'attack',
+    rarity: 'uncommon',
+    school: '山术',
+    description: '造成 15 点伤害。施加 2 层易伤。',
+    effects: [{ kind: 'damage', amount: 15 }, { kind: 'applyEnemyStatus', status: 'vulnerable', amount: 2 }],
+    upgrade: { description: '造成 20 点伤害。施加 2 层易伤。', effects: [{ kind: 'damage', amount: 20 }, { kind: 'applyEnemyStatus', status: 'vulnerable', amount: 2 }] }
+  },
+  {
+    id: 'night_patrol',
+    name: '夜巡',
+    cost: 1,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '城隍',
+    description: '获得 6 点格挡。抽 2 张牌。',
+    effects: [{ kind: 'block', amount: 6 }, { kind: 'draw', amount: 2 }],
+    upgrade: { description: '获得 9 点格挡。抽 2 张牌。', effects: [{ kind: 'block', amount: 9 }, { kind: 'draw', amount: 2 }] }
+  },
+  {
+    id: 'talisman_chain',
+    name: '连环符',
+    cost: 1,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '符箓',
+    description: '获得 5 点格挡。将 1 张狐火置入手牌。获得 1 点能量。',
+    effects: [{ kind: 'block', amount: 5 }, { kind: 'createCard', cardId: 'foxfire', count: 1, destination: 'hand' }, { kind: 'energy', amount: 1 }],
+    upgrade: { description: '获得 8 点格挡。将 1 张狐火置入手牌。获得 1 点能量。', effects: [{ kind: 'block', amount: 8 }, { kind: 'createCard', cardId: 'foxfire', count: 1, destination: 'hand' }, { kind: 'energy', amount: 1 }] }
+  },
+  {
+    id: 'seven_stars',
+    name: '七星步',
+    cost: 1,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '身法',
+    description: '获得 10 点格挡。获得 1 层敏捷。',
+    effects: [{ kind: 'block', amount: 10 }, { kind: 'applyPlayerStatus', status: 'dexterity', amount: 1 }],
+    upgrade: { description: '获得 13 点格挡。获得 1 层敏捷。', effects: [{ kind: 'block', amount: 13 }, { kind: 'applyPlayerStatus', status: 'dexterity', amount: 1 }] }
+  },
+  {
+    id: 'borrowed_skin',
+    name: '借皮',
+    cost: 1,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '幻术',
+    description: '获得 14 点格挡。施加自身 2 层脆弱。',
+    effects: [{ kind: 'block', amount: 14 }, { kind: 'applyPlayerStatus', status: 'frail', amount: 2 }],
+    upgrade: { description: '获得 18 点格挡。施加自身 1 层脆弱。', effects: [{ kind: 'block', amount: 18 }, { kind: 'applyPlayerStatus', status: 'frail', amount: 1 }] }
+  },
+  {
+    id: 'black_water',
+    name: '玄水',
+    cost: 1,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '水法',
+    description: '施加 5 层中毒。抽 1 张牌。',
+    effects: [{ kind: 'applyEnemyStatus', status: 'poison', amount: 5 }, { kind: 'draw', amount: 1 }],
+    upgrade: { description: '施加 7 层中毒。抽 1 张牌。', effects: [{ kind: 'applyEnemyStatus', status: 'poison', amount: 7 }, { kind: 'draw', amount: 1 }] }
+  },
+  {
+    id: 'seal_return',
+    name: '回符',
+    cost: 0,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '符箓',
+    description: '抽 1 张牌。获得 1 点能量。消耗。',
+    effects: [{ kind: 'draw', amount: 1 }, { kind: 'energy', amount: 1 }, { kind: 'exhaustSelf' }],
+    upgrade: { description: '抽 2 张牌。获得 1 点能量。消耗。', effects: [{ kind: 'draw', amount: 2 }, { kind: 'energy', amount: 1 }, { kind: 'exhaustSelf' }] }
+  },
+  {
+    id: 'summon_paper_general',
+    name: '纸将军',
+    cost: 2,
+    type: 'power',
+    rarity: 'uncommon',
+    school: '役使',
+    description: '获得 2 层荆棘。获得 2 层护佑。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'thorns', amount: 2 }, { kind: 'applyPlayerStatus', status: 'ward', amount: 2 }],
+    upgrade: { cost: 1, description: '获得 2 层荆棘。获得 2 层护佑。', effects: [{ kind: 'applyPlayerStatus', status: 'thorns', amount: 2 }, { kind: 'applyPlayerStatus', status: 'ward', amount: 2 }] }
+  },
+  {
+    id: 'ghost_market',
+    name: '鬼市赊账',
+    cost: 0,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '市井',
+    description: '获得 18 枚铜钱。将 1 张阴债加入弃牌堆。消耗。',
+    effects: [{ kind: 'gainGold', amount: 18 }, { kind: 'createCard', cardId: 'spirit_debt', count: 1, destination: 'discard' }, { kind: 'exhaustSelf' }],
+    upgrade: { description: '获得 25 枚铜钱。将 1 张阴债加入弃牌堆。消耗。', effects: [{ kind: 'gainGold', amount: 25 }, { kind: 'createCard', cardId: 'spirit_debt', count: 1, destination: 'discard' }, { kind: 'exhaustSelf' }] }
+  },
+  {
+    id: 'judge_order',
+    name: '判官令',
+    cost: 2,
+    type: 'attack',
+    rarity: 'rare',
+    school: '城隍',
+    description: '造成 16 点伤害。施加 3 层易伤与 3 层虚弱。',
+    effects: [{ kind: 'damage', amount: 16 }, { kind: 'applyEnemyStatus', status: 'vulnerable', amount: 3 }, { kind: 'applyEnemyStatus', status: 'weak', amount: 3 }],
+    upgrade: { description: '造成 22 点伤害。施加 3 层易伤与 3 层虚弱。', effects: [{ kind: 'damage', amount: 22 }, { kind: 'applyEnemyStatus', status: 'vulnerable', amount: 3 }, { kind: 'applyEnemyStatus', status: 'weak', amount: 3 }] }
+  },
+  {
+    id: 'thunder_altar',
+    name: '五雷坛',
+    cost: 3,
+    type: 'attack',
+    rarity: 'rare',
+    school: '雷法',
+    description: '造成 10 点伤害 3 次。',
+    effects: [{ kind: 'damage', amount: 10, hits: 3 }],
+    upgrade: { cost: 2, description: '造成 10 点伤害 3 次。', effects: [{ kind: 'damage', amount: 10, hits: 3 }] }
+  },
+  {
+    id: 'thousand_lanterns',
+    name: '千灯夜游',
+    cost: 2,
+    type: 'attack',
+    rarity: 'rare',
+    school: '灯火',
+    description: '造成 6 点伤害 3 次。施加 6 层灼烧。',
+    effects: [{ kind: 'damage', amount: 6, hits: 3 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 6 }],
+    upgrade: { description: '造成 8 点伤害 3 次。施加 8 层灼烧。', effects: [{ kind: 'damage', amount: 8, hits: 3 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 8 }] }
+  },
+  {
+    id: 'city_god_decree',
+    name: '城隍敕',
+    cost: 2,
+    type: 'power',
+    rarity: 'rare',
+    school: '城隍',
+    description: '获得 2 层力量与 2 层敏捷。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'strength', amount: 2 }, { kind: 'applyPlayerStatus', status: 'dexterity', amount: 2 }],
+    upgrade: { cost: 1, description: '获得 2 层力量与 2 层敏捷。', effects: [{ kind: 'applyPlayerStatus', status: 'strength', amount: 2 }, { kind: 'applyPlayerStatus', status: 'dexterity', amount: 2 }] }
+  },
+  {
+    id: 'no_return',
+    name: '无回路',
+    cost: 2,
+    type: 'attack',
+    rarity: 'rare',
+    school: '禁术',
+    description: '造成 30 点伤害。消耗。',
+    effects: [{ kind: 'damage', amount: 30 }, { kind: 'exhaustSelf' }],
+    upgrade: { description: '造成 40 点伤害。消耗。', effects: [{ kind: 'damage', amount: 40 }, { kind: 'exhaustSelf' }] }
+  },
+  {
+    id: 'demon_register',
+    name: '群妖册',
+    cost: 2,
+    type: 'power',
+    rarity: 'rare',
+    school: '志怪',
+    description: '获得 3 层仪式。每回合开始获得力量。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'ritual', amount: 3 }],
+    upgrade: { cost: 1, description: '获得 3 层仪式。每回合开始获得力量。', effects: [{ kind: 'applyPlayerStatus', status: 'ritual', amount: 3 }] }
+  },
+  {
+    id: 'soul_contract',
+    name: '魂契',
+    cost: 1,
+    type: 'power',
+    rarity: 'rare',
+    school: '拘魂',
+    description: '获得 4 层力量。施加自身 2 层中毒。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'strength', amount: 4 }, { kind: 'applyPlayerStatus', status: 'poison', amount: 2 }],
+    upgrade: { description: '获得 5 层力量。施加自身 1 层中毒。', effects: [{ kind: 'applyPlayerStatus', status: 'strength', amount: 5 }, { kind: 'applyPlayerStatus', status: 'poison', amount: 1 }] }
+  },
+  {
+    id: 'jade_mirror',
+    name: '玉照',
+    cost: 1,
+    type: 'skill',
+    rarity: 'rare',
+    school: '器物',
+    description: '获得 12 点格挡。抽 2 张牌。消耗。',
+    effects: [{ kind: 'block', amount: 12 }, { kind: 'draw', amount: 2 }, { kind: 'exhaustSelf' }],
+    upgrade: { cost: 0, description: '获得 12 点格挡。抽 2 张牌。消耗。', effects: [{ kind: 'block', amount: 12 }, { kind: 'draw', amount: 2 }, { kind: 'exhaustSelf' }] }
+  },
+  {
+    id: 'life_tablet',
+    name: '续命牌',
+    cost: 2,
+    type: 'skill',
+    rarity: 'rare',
+    school: '香火',
+    description: '治疗 8 点生命。消耗。',
+    effects: [{ kind: 'heal', amount: 8 }, { kind: 'exhaustSelf' }],
+    upgrade: { cost: 1, description: '治疗 10 点生命。消耗。', effects: [{ kind: 'heal', amount: 10 }, { kind: 'exhaustSelf' }] }
+  },
+  {
+    id: 'spirit_debt',
+    name: '阴债',
+    cost: 1,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '无效果。回合结束时仍会拖累手牌。',
+    effects: [],
+    upgrade: { description: '无效果。' }
+  },
+  {
+    id: 'haunted_dream',
+    name: '梦魇',
+    cost: 1,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '施加自身 1 层虚弱。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'weak', amount: 1 }]
+  },
+  {
+    id: 'blood_price',
+    name: '血价',
+    cost: 0,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '施加自身 2 层流血。消耗。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'bleed', amount: 2 }, { kind: 'exhaustSelf' }]
+  },
+  {
+    id: 'broken_oath',
+    name: '破誓',
+    cost: 1,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '施加自身 1 层脆弱。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'frail', amount: 1 }]
+  },
+  {
+    id: 'sin',
+    name: '孽障',
+    cost: 0,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '失去 5 点生命。抽 1 张牌。消耗。',
+    effects: [{ kind: 'loseHp', amount: 5 }, { kind: 'draw', amount: 1 }, { kind: 'exhaustSelf' }]
+  },
+  {
+    id: 'drunk_ghost',
+    name: '醉鬼',
+    cost: 1,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '对所有敌人造成 3 点伤害。失去 3 点生命。消耗。',
+    effects: [{ kind: 'damageAll', amount: 3 }, { kind: 'loseHp', amount: 3 }, { kind: 'exhaustSelf' }]
+  },
+  {
+    id: 'ghost_hand',
+    name: '鬼手',
+    cost: 0,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '本回合下次攻击额外受到 5 点伤害。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'vulnerable', amount: 1 }]
+  },
+  {
+    id: 'ominous_sign',
+    name: '凶兆',
+    cost: 0,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '每回合开始时失去 1 点生命。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'poison', amount: 1 }]
+  },
+  {
+    id: 'corpse_flute',
+    name: '尸笛',
+    cost: 1,
+    type: 'curse',
+    rarity: 'curse',
+    school: '业债',
+    description: '抽 2 张牌。丢弃 2 张牌。',
+    effects: [{ kind: 'draw', amount: 2 }, { kind: 'discard', amount: 2 }]
+  },
+  {
+    id: 'lightning_bolt',
+    name: '雷符',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '雷法',
+    description: '造成 9 点伤害。',
+    effects: [{ kind: 'damage', amount: 9 }],
+    upgrade: { description: '造成 12 点伤害。', effects: [{ kind: 'damage', amount: 12 }] }
+  },
+  {
+    id: 'water_wave',
+    name: '水浪',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '水法',
+    description: '造成 5 点伤害 2 次。',
+    effects: [{ kind: 'damage', amount: 5, hits: 2 }],
+    upgrade: { description: '造成 7 点伤害 2 次。', effects: [{ kind: 'damage', amount: 7, hits: 2 }] }
+  },
+  {
+    id: 'earthquake',
+    name: '地动',
+    cost: 2,
+    type: 'attack',
+    rarity: 'common',
+    school: '土法',
+    description: '造成 12 点伤害。',
+    effects: [{ kind: 'damage', amount: 12 }],
+    upgrade: { cost: 1, description: '造成 12 点伤害。', effects: [{ kind: 'damage', amount: 12 }] }
+  },
+  {
+    id: 'wind_blade',
+    name: '风刃',
+    cost: 0,
+    type: 'attack',
+    rarity: 'common',
+    school: '风法',
+    description: '造成 4 点伤害。',
+    effects: [{ kind: 'damage', amount: 4 }],
+    upgrade: { description: '造成 6 点伤害。', effects: [{ kind: 'damage', amount: 6 }] }
+  },
+  {
+    id: 'fireball',
+    name: '火球',
+    cost: 2,
+    type: 'attack',
+    rarity: 'uncommon',
+    school: '灯火',
+    description: '造成 16 点伤害。施加 3 层灼烧。',
+    effects: [{ kind: 'damage', amount: 16 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 3 }],
+    upgrade: { description: '造成 20 点伤害。施加 4 层灼烧。', effects: [{ kind: 'damage', amount: 20 }, { kind: 'applyEnemyStatus', status: 'burn', amount: 4 }] }
+  },
+  {
+    id: 'ice_shield',
+    name: '冰盾',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '水法',
+    description: '获得 10 点格挡。',
+    effects: [{ kind: 'block', amount: 10 }],
+    upgrade: { description: '获得 14 点格挡。', effects: [{ kind: 'block', amount: 14 }] }
+  },
+  {
+    id: 'strength_potion',
+    name: '大力丸',
+    cost: 0,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '内炼',
+    description: '获得 2 层力量。消耗。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'strength', amount: 2 }, { kind: 'exhaustSelf' }],
+    upgrade: { description: '获得 3 层力量。消耗。', effects: [{ kind: 'applyPlayerStatus', status: 'strength', amount: 3 }, { kind: 'exhaustSelf' }] }
+  },
+  {
+    id: 'healing_herb',
+    name: '草药',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '内炼',
+    description: '治疗 6 点生命。',
+    effects: [{ kind: 'heal', amount: 6 }],
+    upgrade: { description: '治疗 10 点生命。', effects: [{ kind: 'heal', amount: 10 }] }
+  },
+  {
+    id: 'iron_skin',
+    name: '铁甲',
+    cost: 2,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '内炼',
+    description: '获得 18 点格挡。',
+    effects: [{ kind: 'block', amount: 18 }],
+    upgrade: { description: '获得 25 点格挡。', effects: [{ kind: 'block', amount: 25 }] }
+  },
+  {
+    id: 'divine_blessing',
+    name: '神佑',
+    cost: 1,
+    type: 'skill',
+    rarity: 'rare',
+    school: '香火',
+    description: '获得 5 层护佑。',
+    effects: [{ kind: 'applyPlayerStatus', status: 'ward', amount: 5 }],
+    upgrade: { description: '获得 8 层护佑。', effects: [{ kind: 'applyPlayerStatus', status: 'ward', amount: 8 }] }
+  },
+  {
+    id: 'whirlwind',
+    name: '旋风',
+    cost: 2,
+    type: 'attack',
+    rarity: 'rare',
+    school: '风法',
+    description: '造成 6 点伤害 4 次。',
+    effects: [{ kind: 'damage', amount: 6, hits: 4 }],
+    upgrade: { description: '造成 8 点伤害 4 次。', effects: [{ kind: 'damage', amount: 8, hits: 4 }] }
+  },
+  {
+    id: 'meteor',
+    name: '流星',
+    cost: 3,
+    type: 'attack',
+    rarity: 'rare',
+    school: '雷法',
+    description: '造成 32 点伤害。',
+    effects: [{ kind: 'damage', amount: 32 }],
+    upgrade: { cost: 2, description: '造成 32 点伤害。', effects: [{ kind: 'damage', amount: 32 }] }
+  },
+  {
+    id: 'poison_dart',
+    name: '毒针',
+    cost: 1,
+    type: 'attack',
+    rarity: 'common',
+    school: '阴术',
+    description: '造成 4 点伤害。施加 3 层流血。',
+    effects: [{ kind: 'damage', amount: 4 }, { kind: 'applyEnemyStatus', status: 'bleed', amount: 3 }],
+    upgrade: { description: '造成 6 点伤害。施加 4 层流血。', effects: [{ kind: 'damage', amount: 6 }, { kind: 'applyEnemyStatus', status: 'bleed', amount: 4 }] }
+  },
+  {
+    id: 'life_drain',
+    name: '吸魂',
+    cost: 2,
+    type: 'attack',
+    rarity: 'uncommon',
+    school: '阴术',
+    description: '造成 10 点伤害。治疗等量生命。',
+    effects: [{ kind: 'damage', amount: 10 }, { kind: 'heal', amount: 10 }],
+    upgrade: { description: '造成 14 点伤害。治疗等量生命。', effects: [{ kind: 'damage', amount: 14 }, { kind: 'heal', amount: 14 }] }
+  },
+  {
+    id: 'time_stop',
+    name: '定身符',
+    cost: 1,
+    type: 'skill',
+    rarity: 'uncommon',
+    school: '符箓',
+    description: '获得 6 点格挡。抽 2 张牌。',
+    effects: [{ kind: 'block', amount: 6 }, { kind: 'draw', amount: 2 }],
+    upgrade: { description: '获得 8 点格挡。抽 3 张牌。', effects: [{ kind: 'block', amount: 8 }, { kind: 'draw', amount: 3 }] }
+  },
+  {
+    id: 'counter',
+    name: '反击',
+    cost: 1,
+    type: 'skill',
+    rarity: 'common',
+    school: '身法',
+    description: '获得 8 点格挡。下一次受到攻击时对攻击者造成 5 点伤害。',
+    effects: [{ kind: 'block', amount: 8 }, { kind: 'applyPlayerStatus', status: 'thorns', amount: 5 }],
+    upgrade: { description: '获得 10 点格挡。下一次受到攻击时对攻击者造成 8 点伤害。', effects: [{ kind: 'block', amount: 10 }, { kind: 'applyPlayerStatus', status: 'thorns', amount: 8 }] }
+  }
+];
+
+export const ENEMY_DEFS: EnemyDef[] = [
+  { id: 'paper_wanderer', name: '迷路纸人', act: 1, tier: 'normal', maxHp: 28, gold: [10, 15], moves: [{ id: 'paper_cut', name: '纸刃', intent: 'attack', weight: 4, damage: 6 }, { id: 'fold', name: '折身', intent: 'block', weight: 2, block: 7 }] },
+  { id: 'grave_lamp', name: '坟灯影', act: 1, tier: 'normal', maxHp: 24, gold: [9, 14], moves: [{ id: 'flare', name: '青焰', intent: 'attack', weight: 3, damage: 5, hits: 2 }, { id: 'smoke', name: '冷烟', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 1 } }] },
+  { id: 'well_echo', name: '井中回声', act: 1, tier: 'normal', maxHp: 32, gold: [11, 16], moves: [{ id: 'echo_hit', name: '回响', intent: 'attack', weight: 4, damage: 8 }, { id: 'damp', name: '湿寒', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'frail', amount: 1 } }] },
+  { id: 'ash_apparition', name: '香灰客', act: 1, tier: 'normal', maxHp: 30, gold: [10, 16], moves: [{ id: 'ash_slap', name: '灰掌', intent: 'attack', weight: 3, damage: 7 }, { id: 'ash_cover', name: '敛灰', intent: 'mixed', weight: 2, damage: 4, block: 5 }] },
+  { id: 'threshold_spirit', name: '门槛灵', act: 1, tier: 'normal', maxHp: 35, gold: [12, 17], moves: [{ id: 'bar', name: '横拦', intent: 'block', weight: 2, block: 9 }, { id: 'trip', name: '绊脚', intent: 'attack', weight: 4, damage: 9 }] },
+  { id: 'mud_idol', name: '泥塑像', act: 1, tier: 'normal', maxHp: 38, gold: [12, 18], moves: [{ id: 'mud_palm', name: '泥掌', intent: 'attack', weight: 3, damage: 10 }, { id: 'harden', name: '凝壳', intent: 'buff', weight: 2, applySelfStatus: { status: 'strength', amount: 1 }, block: 4 }] },
+  { id: 'night_taxer', name: '夜税吏', act: 1, tier: 'normal', maxHp: 34, gold: [14, 20], moves: [{ id: 'abacus', name: '算盘击', intent: 'attack', weight: 3, damage: 6, hits: 2 }, { id: 'invoice', name: '阴票', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'vulnerable', amount: 1 } }] },
+  { id: 'mirror_husk', name: '镜壳', act: 2, tier: 'normal', maxHp: 45, gold: [16, 24], moves: [{ id: 'split_ray', name: '裂光', intent: 'attack', weight: 4, damage: 9, hits: 2 }, { id: 'polish', name: '抛光', intent: 'block', weight: 2, block: 12 }] },
+  { id: 'red_sleeve', name: '红袖影', act: 2, tier: 'normal', maxHp: 42, gold: [16, 22], moves: [{ id: 'sleeve', name: '袖影', intent: 'attack', weight: 3, damage: 13 }, { id: 'lure', name: '回眸', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 2 } }] },
+  { id: 'bone_scribe', name: '骨书吏', act: 2, tier: 'normal', maxHp: 48, gold: [17, 24], moves: [{ id: 'bone_pen', name: '骨笔', intent: 'attack', weight: 4, damage: 12 }, { id: 'record', name: '记名', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'vulnerable', amount: 2 } }] },
+  { id: 'lantern_carrier', name: '挑灯客', act: 2, tier: 'normal', maxHp: 44, gold: [16, 23], moves: [{ id: 'lantern_drop', name: '灯落', intent: 'mixed', weight: 3, damage: 9, applyPlayerStatus: { status: 'burn', amount: 2 } }, { id: 'hide_light', name: '藏光', intent: 'block', weight: 2, block: 10 }] },
+  { id: 'dry_river_guest', name: '枯河客', act: 2, tier: 'normal', maxHp: 52, gold: [18, 25], moves: [{ id: 'sand_wave', name: '沙浪', intent: 'attack', weight: 4, damage: 15 }, { id: 'thirst', name: '夺津', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'frail', amount: 2 } }] },
+  { id: 'sealed_coffin', name: '封棺', act: 2, tier: 'normal', maxHp: 58, gold: [18, 27], moves: [{ id: 'coffin_lid', name: '棺盖', intent: 'attack', weight: 4, damage: 16 }, { id: 'seal', name: '旧封', intent: 'buff', weight: 2, block: 14, applySelfStatus: { status: 'strength', amount: 1 } }] },
+  { id: 'painted_face', name: '画皮面', act: 2, tier: 'normal', maxHp: 47, gold: [17, 24], moves: [{ id: 'peel', name: '剥面', intent: 'attack', weight: 3, damage: 8, hits: 2 }, { id: 'mask', name: '换面', intent: 'buff', weight: 2, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'city_shadow', name: '城隍暗差', act: 3, tier: 'normal', maxHp: 62, gold: [22, 32], moves: [{ id: 'chain', name: '锁拿', intent: 'attack', weight: 4, damage: 18 }, { id: 'edict', name: '签押', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'sealed', amount: 1 } }] },
+  { id: 'black_tablet', name: '玄碑灵', act: 3, tier: 'normal', maxHp: 70, gold: [24, 34], moves: [{ id: 'tablet_press', name: '碑压', intent: 'attack', weight: 4, damage: 21 }, { id: 'engrave', name: '铭刻', intent: 'buff', weight: 2, block: 16, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'starved_incense', name: '饥香', act: 3, tier: 'normal', maxHp: 58, gold: [22, 31], moves: [{ id: 'bite_smoke', name: '啮烟', intent: 'attack', weight: 3, damage: 9, hits: 3 }, { id: 'thin_breath', name: '薄息', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 2 } }] },
+  { id: 'jade_crack', name: '裂玉影', act: 3, tier: 'normal', maxHp: 64, gold: [23, 33], moves: [{ id: 'jade_slice', name: '玉片', intent: 'attack', weight: 4, damage: 16, hits: 2 }, { id: 'ward_jade', name: '玉障', intent: 'block', weight: 2, block: 18 }] },
+  { id: 'book_of_names', name: '名册残页', act: 3, tier: 'normal', maxHp: 60, gold: [22, 32], moves: [{ id: 'name_burn', name: '焚名', intent: 'mixed', weight: 4, damage: 15, applyPlayerStatus: { status: 'burn', amount: 3 } }, { id: 'rewrite', name: '改簿', intent: 'buff', weight: 2, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'gate_warden', name: '冥关守', act: 3, tier: 'normal', maxHp: 75, gold: [25, 36], moves: [{ id: 'halberd', name: '关戟', intent: 'attack', weight: 4, damage: 24 }, { id: 'gate', name: '闭关', intent: 'block', weight: 2, block: 22 }] },
+  { id: 'hanging_bell', name: '悬钟煞', act: 1, tier: 'elite', maxHp: 82, gold: [32, 45], moves: [{ id: 'great_ring', name: '大震', intent: 'attack', weight: 4, damage: 14, hits: 2 }, { id: 'stun_note', name: '夺音', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 2 } }] },
+  { id: 'grave_contract', name: '荒坟契主', act: 1, tier: 'elite', maxHp: 90, gold: [34, 48], moves: [{ id: 'contract_cut', name: '契割', intent: 'attack', weight: 4, damage: 22 }, { id: 'collect', name: '收债', intent: 'mixed', weight: 2, damage: 10, applyPlayerStatus: { status: 'vulnerable', amount: 2 } }] },
+  { id: 'painted_lord', name: '画壁君', act: 2, tier: 'elite', maxHp: 115, gold: [42, 58], moves: [{ id: 'wall_sword', name: '壁剑', intent: 'attack', weight: 4, damage: 16, hits: 2 }, { id: 'paint_over', name: '覆彩', intent: 'buff', weight: 2, block: 20, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'coffin_choir', name: '棺中合唱', act: 2, tier: 'elite', maxHp: 108, gold: [40, 56], moves: [{ id: 'choir', name: '合声', intent: 'attack', weight: 4, damage: 12, hits: 3 }, { id: 'dirge', name: '挽歌', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'frail', amount: 2 } }] },
+  { id: 'yama_clerk', name: '阎司小判', act: 3, tier: 'elite', maxHp: 145, gold: [52, 70], moves: [{ id: 'sentence', name: '判词', intent: 'attack', weight: 4, damage: 28 }, { id: 'seal_case', name: '封案', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'sealed', amount: 2 } }] },
+  { id: 'star_bridge', name: '星桥守影', act: 3, tier: 'elite', maxHp: 138, gold: [50, 68], moves: [{ id: 'starfall', name: '星坠', intent: 'attack', weight: 4, damage: 13, hits: 4 }, { id: 'bridge_mist', name: '桥雾', intent: 'mixed', weight: 2, damage: 16, block: 18 }] },
+  { id: 'boss_mountain_bride', name: '山魈新娘', act: 1, tier: 'boss', maxHp: 150, gold: [90, 110], moves: [{ id: 'wedding_claw', name: '喜爪', intent: 'attack', weight: 4, damage: 18 }, { id: 'veil', name: '盖头', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 2 } }, { id: 'dowry', name: '嫁奁', intent: 'buff', weight: 2, block: 18, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'boss_lake_scholar', name: '湖底书生', act: 2, tier: 'boss', maxHp: 210, gold: [115, 140], moves: [{ id: 'ink_tide', name: '墨潮', intent: 'attack', weight: 4, damage: 15, hits: 2 }, { id: 'cold_exam', name: '寒试', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'frail', amount: 2 } }, { id: 'rewrite_fate', name: '改命', intent: 'buff', weight: 2, block: 22, applySelfStatus: { status: 'strength', amount: 3 } }] },
+  { id: 'boss_city_god_shadow', name: '城隍倒影', act: 3, tier: 'boss', maxHp: 280, gold: [160, 200], moves: [{ id: 'final_warrant', name: '终牒', intent: 'attack', weight: 4, damage: 24, hits: 2 }, { id: 'red_verdict', name: '朱判', intent: 'mixed', weight: 3, damage: 18, applyPlayerStatus: { status: 'vulnerable', amount: 2 } }, { id: 'hundred_names', name: '百名册', intent: 'buff', weight: 2, block: 30, applySelfStatus: { status: 'strength', amount: 4 } }] },
+  { id: 'bamboo_ghost', name: '竹中鬼', act: 1, tier: 'normal', maxHp: 26, gold: [9, 14], moves: [{ id: 'bamboo_slash', name: '竹裂', intent: 'attack', weight: 4, damage: 5, hits: 2 }, { id: 'whisper', name: '竹语', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 1 } }] },
+  { id: 'stone_monkey', name: '石猴', act: 1, tier: 'normal', maxHp: 40, gold: [13, 18], moves: [{ id: 'rock_throw', name: '掷石', intent: 'attack', weight: 3, damage: 11 }, { id: 'harden_body', name: '石化', intent: 'block', weight: 2, block: 8 }] },
+  { id: 'will_o_wisp', name: '鬼火', act: 1, tier: 'normal', maxHp: 22, gold: [8, 13], moves: [{ id: 'fire_bolt', name: '火矢', intent: 'attack', weight: 4, damage: 6, applyPlayerStatus: { status: 'burn', amount: 1 } }, { id: 'float', name: '飘浮', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'frail', amount: 1 } }] },
+  { id: 'fishing_ghost', name: '钓鱼鬼', act: 2, tier: 'normal', maxHp: 46, gold: [15, 22], moves: [{ id: 'hook', name: '钩刺', intent: 'attack', weight: 4, damage: 12 }, { id: 'line', name: '缠丝', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'vulnerable', amount: 1 } }] },
+  { id: 'garden_golem', name: '花坛傀儡', act: 2, tier: 'normal', maxHp: 50, gold: [17, 24], moves: [{ id: 'vine_whip', name: '藤鞭', intent: 'attack', weight: 3, damage: 9, hits: 2 }, { id: 'root_shield', name: '根盾', intent: 'block', weight: 2, block: 11 }] },
+  { id: 'fan_specter', name: '扇中影', act: 2, tier: 'normal', maxHp: 43, gold: [16, 22], moves: [{ id: 'fan_slash', name: '扇切', intent: 'attack', weight: 4, damage: 14 }, { id: 'wind', name: '风散', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 1 } }] },
+  { id: 'iron_butler', name: '铁管家', act: 3, tier: 'normal', maxHp: 68, gold: [24, 34], moves: [{ id: 'silver_tray', name: '银盘击', intent: 'attack', weight: 4, damage: 19 }, { id: 'polish', name: '上光', intent: 'buff', weight: 2, block: 15, applySelfStatus: { status: 'strength', amount: 1 } }] },
+  { id: 'snow_woman', name: '雪女', act: 3, tier: 'normal', maxHp: 56, gold: [22, 31], moves: [{ id: 'ice_shard', name: '冰刺', intent: 'attack', weight: 4, damage: 14, hits: 2 }, { id: 'chill', name: '寒息', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'frail', amount: 2 } }] },
+  { id: 'bamboo_king', name: '竹王', act: 1, tier: 'elite', maxHp: 86, gold: [33, 47], moves: [{ id: 'bamboo_storm', name: '竹暴', intent: 'attack', weight: 4, damage: 8, hits: 3 }, { id: 'thicket', name: '竹林', intent: 'buff', weight: 2, block: 12, applySelfStatus: { status: 'strength', amount: 1 } }] },
+  { id: 'paper_empress', name: '纸皇后', act: 2, tier: 'elite', maxHp: 120, gold: [44, 60], moves: [{ id: 'paper_cut', name: '万纸切', intent: 'attack', weight: 4, damage: 10, hits: 4 }, { id: 'origami', name: '折纸', intent: 'buff', weight: 2, block: 18, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'stone_general', name: '石将军', act: 3, tier: 'elite', maxHp: 152, gold: [54, 74], moves: [{ id: 'stone_fist', name: '石拳', intent: 'attack', weight: 4, damage: 30 }, { id: 'stone_wall', name: '石墙', intent: 'block', weight: 2, block: 25 }] },
+  { id: 'boss_furnace_spirit', name: '丹炉精', act: 1, tier: 'boss', maxHp: 165, gold: [95, 115], moves: [{ id: 'flame_blast', name: '丹火', intent: 'attack', weight: 4, damage: 20 }, { id: 'smoke', name: '药烟', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 2 } }, { id: 'refine', name: '精炼', intent: 'buff', weight: 2, block: 20, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'boss_fox_queen', name: '狐妖皇后', act: 1, tier: 'boss', maxHp: 155, gold: [92, 112], moves: [{ id: 'nine_tails', name: '九尾', intent: 'attack', weight: 4, damage: 16, hits: 2 }, { id: 'charm', name: '媚惑', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'vulnerable', amount: 2 } }, { id: 'transformation', name: '化形', intent: 'buff', weight: 2, block: 25, applySelfStatus: { status: 'strength', amount: 3 } }] },
+  { id: 'boss_mirror_king', name: '镜中王', act: 2, tier: 'boss', maxHp: 230, gold: [125, 150], moves: [{ id: 'mirror_blast', name: '镜爆', intent: 'attack', weight: 4, damage: 18, hits: 2 }, { id: 'reflect', name: '镜反', intent: 'mixed', weight: 3, damage: 12, block: 15 }, { id: 'multiply', name: '影分', intent: 'buff', weight: 2, applySelfStatus: { status: 'strength', amount: 3 } }] },
+  { id: 'boss_painted_skin', name: '画皮妖', act: 2, tier: 'boss', maxHp: 220, gold: [120, 145], moves: [{ id: 'skin_slash', name: '皮裂', intent: 'attack', weight: 4, damage: 22 }, { id: 'beautiful_mask', name: '美皮', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'frail', amount: 3 } }, { id: 'draw_skin', name: '绘皮', intent: 'buff', weight: 2, block: 28, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'boss_dragon_king', name: '龙王残魂', act: 3, tier: 'boss', maxHp: 320, gold: [180, 220], moves: [{ id: 'dragon_breath', name: '龙息', intent: 'attack', weight: 4, damage: 30 }, { id: 'tidal_wave', name: '潮汐', intent: 'attack', weight: 3, damage: 15, hits: 3 }, { id: 'dragon_scale', name: '龙鳞', intent: 'buff', weight: 2, block: 35, applySelfStatus: { status: 'strength', amount: 4 } }] },
+  { id: 'boss_ox_head', name: '牛头马面', act: 3, tier: 'boss', maxHp: 300, gold: [170, 210], moves: [{ id: 'hell_fork', name: '冥叉', intent: 'attack', weight: 4, damage: 25, hits: 2 }, { id: 'soul_catch', name: '勾魂', intent: 'debuff', weight: 3, applyPlayerStatus: { status: 'sealed', amount: 2 } }, { id: 'chains', name: '锁链', intent: 'buff', weight: 2, block: 40, applySelfStatus: { status: 'strength', amount: 3 } }] },
+  // 第四幕-黄泉
+  { id: 'yellow_spring_spirit', name: '黄泉灵', act: 4, tier: 'normal', maxHp: 55, gold: [20, 28], moves: [{ id: 'spring_bubble', name: '泉泡', intent: 'attack', weight: 4, damage: 12, hits: 2 }, { id: 'mist', name: '冥雾', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'weak', amount: 1 } }] },
+  { id: 'ghost_fisher', name: '钓鱼鬼', act: 4, tier: 'normal', maxHp: 52, gold: [18, 26], moves: [{ id: 'soul_hook', name: '魂钩', intent: 'attack', weight: 4, damage: 16 }, { id: 'line', name: '缠魂', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'vulnerable', amount: 1 } }] },
+  { id: 'shore_old_man', name: '彼岸老翁', act: 4, tier: 'normal', maxHp: 65, gold: [22, 30], moves: [{ id: 'staff_strike', name: '杖击', intent: 'attack', weight: 4, damage: 18 }, { id: 'memory', name: '忘川', intent: 'buff', weight: 2, applySelfStatus: { status: 'strength', amount: 2 } }] },
+  { id: 'soul_butterfly', name: '魂蝶', act: 4, tier: 'normal', maxHp: 42, gold: [16, 24], moves: [{ id: 'flutter', name: '蝶舞', intent: 'attack', weight: 4, damage: 8, hits: 3 }, { id: 'dust', name: '磷粉', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'frail', amount: 2 } }] },
+  { id: 'bridge_keeper', name: '奈何桥守', act: 4, tier: 'elite', maxHp: 130, gold: [48, 65], moves: [{ id: 'bridge_strike', name: '桥击', intent: 'attack', weight: 4, damage: 20, hits: 2 }, { id: 'forget', name: '忘情', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'sealed', amount: 2 } }] },
+  { id: 'judge_minion', name: '判官小卒', act: 4, tier: 'elite', maxHp: 115, gold: [44, 60], moves: [{ id: 'book_strike', name: '簿击', intent: 'attack', weight: 4, damage: 24 }, { id: 'stamp', name: '朱批', intent: 'mixed', weight: 3, damage: 15, applyPlayerStatus: { status: 'vulnerable', amount: 2 } }] },
+  { id: 'boss_king_of_hell', name: '酆都鬼王', act: 4, tier: 'boss', maxHp: 400, gold: [250, 300], moves: [{ id: 'ghost_roar', name: '鬼啸', intent: 'attack', weight: 4, damage: 28, hits: 2 }, { id: 'hell_fire', name: '地狱火', intent: 'mixed', weight: 3, damage: 20, applyPlayerStatus: { status: 'burn', amount: 3 } }, { id: 'soul_steal', name: '摄魂', intent: 'debuff', weight: 2, applyPlayerStatus: { status: 'sealed', amount: 3 } }, { id: 'dark_throne', name: '幽冥', intent: 'buff', weight: 2, block: 50, applySelfStatus: { status: 'strength', amount: 5 } }] }
+];
+
+export const RELIC_DEFS: RelicDef[] = [
+  { id: 'cinnabar_seal', name: '朱砂印', rarity: 'common', description: '战斗开始获得 6 点格挡。', effects: [{ trigger: 'combatStart', kind: 'block', amount: 6 }] },
+  { id: 'paper_crane', name: '纸鹤', rarity: 'common', description: '战斗开始多抽 1 张牌。', effects: [{ trigger: 'combatStart', kind: 'draw', amount: 1 }] },
+  { id: 'old_coin', name: '压胜钱', rarity: 'common', description: '胜利后额外获得 8 枚铜钱。', effects: [{ trigger: 'victory', kind: 'gold', amount: 8 }] },
+  { id: 'peach_charm', name: '桃符', rarity: 'common', description: '战斗开始获得 4 层护佑。', effects: [{ trigger: 'combatStart', kind: 'applyPlayerStatus', amount: 4, status: 'ward' }] },
+  { id: 'bronze_bell', name: '小铜铃', rarity: 'common', description: '每打出一张技能牌，获得 2 点格挡。', effects: [{ trigger: 'cardPlayed', kind: 'block', amount: 2, cardType: 'skill' }] },
+  { id: 'ghost_lamp', name: '鬼灯', rarity: 'common', description: '每打出一张攻击牌，对所有敌人造成 1 点伤害。', effects: [{ trigger: 'cardPlayed', kind: 'damageAll', amount: 1, cardType: 'attack' }] },
+  { id: 'inkstone', name: '古砚', rarity: 'uncommon', description: '休息后随机升级一张牌。', effects: [{ trigger: 'rest', kind: 'upgradeRandom', amount: 1 }] },
+  { id: 'temple_drum', name: '庙鼓', rarity: 'uncommon', description: '每回合开始获得 1 点能量。', effects: [{ trigger: 'turnStart', kind: 'energy', amount: 1 }] },
+  { id: 'rain_hairpin', name: '雨簪', rarity: 'uncommon', description: '每回合第一次打出技能牌时抽 1 张牌。', effects: [{ trigger: 'cardPlayed', kind: 'draw', amount: 1, cardType: 'skill', oncePerTurn: true }] },
+  { id: 'merchant_scale', name: '鬼市秤', rarity: 'uncommon', description: '商店价格降低 15%。', effects: [{ trigger: 'shop', kind: 'discount', amount: 15 }] },
+  { id: 'bone_flute', name: '骨笛', rarity: 'uncommon', description: '战斗开始获得 1 层力量。', effects: [{ trigger: 'combatStart', kind: 'applyPlayerStatus', amount: 1, status: 'strength' }] },
+  { id: 'jade_bead', name: '玉珠', rarity: 'uncommon', description: '每场战斗胜利后治疗 3 点生命。', effects: [{ trigger: 'victory', kind: 'heal', amount: 3 }] },
+  { id: 'door_god', name: '门神残画', rarity: 'uncommon', description: '每回合开始获得 3 点格挡。', effects: [{ trigger: 'turnStart', kind: 'block', amount: 3 }] },
+  { id: 'funeral_token', name: '白事牌', rarity: 'uncommon', description: '战斗开始对所有敌人造成 6 点伤害。', effects: [{ trigger: 'combatStart', kind: 'damageAll', amount: 6 }] },
+  { id: 'star_compass', name: '星盘', rarity: 'rare', description: '战斗开始获得 1 点能量并多抽 1 张牌。', effects: [{ trigger: 'combatStart', kind: 'energy', amount: 1 }, { trigger: 'combatStart', kind: 'draw', amount: 1 }] },
+  { id: 'city_badge', name: '城隍腰牌', rarity: 'rare', description: '战斗开始获得 2 层力量与 2 层护佑。', effects: [{ trigger: 'combatStart', kind: 'applyPlayerStatus', amount: 2, status: 'strength' }, { trigger: 'combatStart', kind: 'applyPlayerStatus', amount: 2, status: 'ward' }] },
+  { id: 'moon_mirror', name: '月镜', rarity: 'rare', description: '每回合第一次打出攻击牌时抽 1 张牌。', effects: [{ trigger: 'cardPlayed', kind: 'draw', amount: 1, cardType: 'attack', oncePerTurn: true }] },
+  { id: 'red_thread', name: '朱线', rarity: 'rare', description: '打出攻击牌时获得 1 点格挡。', effects: [{ trigger: 'cardPlayed', kind: 'block', amount: 1, cardType: 'attack' }] },
+  { id: 'name_tablet', name: '名牒', rarity: 'rare', description: '胜利后额外获得 1 张奖励牌选项。', effects: [{ trigger: 'victory', kind: 'draw', amount: 1 }] },
+  { id: 'immortal_gourd', name: '旧葫芦', rarity: 'rare', description: '每回合开始治疗 1 点生命。', effects: [{ trigger: 'turnStart', kind: 'heal', amount: 1 }] },
+  { id: 'phoenix_feather', name: '凤凰羽', rarity: 'common', description: '战斗开始获得 3 层力量。', effects: [{ trigger: 'combatStart', kind: 'applyPlayerStatus', amount: 3, status: 'strength' }] },
+  { id: 'dragon_scale', name: '龙鳞', rarity: 'common', description: '战斗开始获得 10 点格挡。', effects: [{ trigger: 'combatStart', kind: 'block', amount: 10 }] },
+  { id: 'golden_key', name: '金钥匙', rarity: 'common', description: '商店价格降低 10%。', effects: [{ trigger: 'shop', kind: 'discount', amount: 10 }] },
+  { id: 'jade_pendant', name: '玉佩', rarity: 'uncommon', description: '每回合开始获得 1 层护佑。', effects: [{ trigger: 'turnStart', kind: 'applyPlayerStatus', amount: 1, status: 'ward' }] },
+  { id: 'tiger_eye', name: '虎眼石', rarity: 'uncommon', description: '战斗开始获得 2 层力量。', effects: [{ trigger: 'combatStart', kind: 'applyPlayerStatus', amount: 2, status: 'strength' }] },
+  { id: 'serpent_ring', name: '蛇戒', rarity: 'uncommon', description: '每打出一张攻击牌，施加 1 层流血。', effects: [{ trigger: 'cardPlayed', kind: 'applyEnemyStatus', amount: 1, status: 'bleed', cardType: 'attack' }] },
+  { id: 'phoenix_crown', name: '凤凰冠', rarity: 'rare', description: '战斗开始获得 5 层力量。', effects: [{ trigger: 'combatStart', kind: 'applyPlayerStatus', amount: 5, status: 'strength' }] },
+  { id: 'dragon_heart', name: '龙心', rarity: 'rare', description: '战斗开始获得 20 点格挡。', effects: [{ trigger: 'combatStart', kind: 'block', amount: 20 }] },
+  { id: 'celestial_pearl', name: '天珠', rarity: 'rare', description: '每回合开始获得 2 点能量。', effects: [{ trigger: 'turnStart', kind: 'energy', amount: 2 }] },
+  { id: 'ghost_cloak', name: '鬼披风', rarity: 'uncommon', description: '每打出一张技能牌，获得 3 点格挡。', effects: [{ trigger: 'cardPlayed', kind: 'block', amount: 3, cardType: 'skill' }] },
+  { id: 'vampire_fang', name: '吸血鬼牙', rarity: 'uncommon', description: '造成伤害时恢复等量生命。', effects: [{ trigger: 'damageDealt', kind: 'heal', amount: 1 }] },
+  { id: 'thunder_stone', name: '雷石', rarity: 'common', description: '战斗开始对所有敌人造成 3 点伤害。', effects: [{ trigger: 'combatStart', kind: 'damageAll', amount: 3 }] }
+];
+
+export const TALISMAN_DEFS: TalismanDef[] = [
+  { id: 'talisman_strength', name: '力量符', description: '战斗开始获得 1 层力量。', effect: { trigger: 'combatStart', kind: 'applyPlayerStatus', status: 'strength', amount: 1 } },
+  { id: 'talisman_dexterity', name: '敏捷符', description: '战斗开始获得 1 层敏捷。', effect: { trigger: 'combatStart', kind: 'applyPlayerStatus', status: 'dexterity', amount: 1 } },
+  { id: 'talisman_ward', name: '护身符', description: '战斗开始获得 3 层护佑。', effect: { trigger: 'combatStart', kind: 'applyPlayerStatus', status: 'ward', amount: 3 } },
+  { id: 'talisman_poison', name: '尸毒符', description: '攻击时施加 2 层中毒。', effect: { trigger: 'cardPlayed', kind: 'applyEnemyStatus', status: 'poison', amount: 2, cardType: 'attack' } },
+  { id: 'talisman_bleed', name: '止血符', description: '攻击时施加 1 层流血。', effect: { trigger: 'cardPlayed', kind: 'applyEnemyStatus', status: 'bleed', amount: 1, cardType: 'attack' } },
+  { id: 'talisman_energy', name: '聚元符', description: '回合开始获得 1 点能量。', effect: { trigger: 'turnStart', kind: 'energy', amount: 1 } },
+  { id: 'talisman_draw', name: '引魂符', description: '回合开始抽 1 张牌。', effect: { trigger: 'turnStart', kind: 'draw', amount: 1 } },
+  { id: 'talisman_reflect', name: '反噬符', description: '受攻击时反弹 3 点伤害。', effect: { trigger: 'damageReceived', kind: 'reflect', amount: 3 } }
+];
+
+export const TALISMAN_BY_ID = Object.fromEntries(TALISMAN_DEFS.map((t) => [t.id, t])) as Record<string, TalismanDef>;
+
+export const CHARACTER_DEFS: CharacterDef[] = [
+  {
+    id: 'taoist',
+    name: '道士',
+    description: '擅长符箓与诅咒，以灵力克制妖邪。初始拥有更多初始能量。',
+    starterDeck: ['taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'paper_guard', 'paper_guard', 'paper_guard', 'paper_guard', 'breath_focus', 'breath_focus'],
+    starterRelic: 'cinnabar_seal',
+    bonusStartHp: 0,
+    bonusStartGold: 0
+  },
+  {
+    id: 'monk',
+    name: '武僧',
+    description: '精通防御与反击，以静制动，后发制人。初始拥有更多格挡。',
+    starterDeck: ['taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'paper_guard', 'paper_guard', 'paper_guard', 'paper_guard', 'breath_focus', 'breath_focus'],
+    starterRelic: 'jade_pendant',
+    bonusStartHp: 10,
+    bonusStartGold: 0
+  },
+  {
+    id: 'sorcerer',
+    name: '术士',
+    description: '掌控火焰与持续伤害，攻击威力强大但防御薄弱。初始拥有火焰附伤。',
+    starterDeck: ['fireball', 'fireball', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'paper_guard', 'paper_guard', 'paper_guard', 'paper_guard', 'breath_focus', 'breath_focus'],
+    starterRelic: 'phoenix_feather',
+    bonusStartHp: -5,
+    bonusStartGold: 15
+  },
+  {
+    id: 'alchemist',
+    name: '炼药师',
+    description: '精通药理与治疗，可配制各种药水。初始拥有更多初始药水。',
+    starterDeck: ['taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'taomu_sword', 'paper_guard', 'paper_guard', 'paper_guard', 'paper_guard', 'breath_focus', 'breath_focus', 'breath_focus'],
+    starterRelic: 'cinnabar_seal',
+    bonusStartHp: 5,
+    bonusStartGold: 25
+  }
+];
+
+export const EVENT_DEFS: EventDef[] = [
+  { id: 'fox_wedding', title: '狐嫁', body: '雾中红灯成行，一顶小轿停在荒路中央。帘内递出一封请帖。', choices: [{ id: 'accept', label: '赴宴', description: '获得一件遗物，失去 8 点生命。', effects: [{ kind: 'gainRandomRelic' }, { kind: 'loseHp', amount: 8 }] }, { id: 'gift', label: '送礼', description: '失去 35 铜钱，升级一张随机牌。', effects: [{ kind: 'loseGold', amount: 35 }, { kind: 'upgradeRandom' }] }, { id: 'leave', label: '绕路', description: '治疗 5 点生命。', effects: [{ kind: 'heal', amount: 5 }] }] },
+  { id: 'well_voice', title: '井语', body: '枯井里有人唤你的乳名，声音贴着水汽往上爬。', choices: [{ id: 'listen', label: '俯身细听', description: '获得一张稀有牌，失去 6 点生命。', effects: [{ kind: 'gainRandomCard', rarity: 'rare' }, { kind: 'loseHp', amount: 6 }] }, { id: 'seal', label: '投符镇井', description: '获得 18 铜钱。', effects: [{ kind: 'gainGold', amount: 18 }] }] },
+  { id: 'ghost_market_event', title: '夜半鬼市', body: '街巷忽然灯火通明，摊主们都没有影子。', choices: [{ id: 'trade', label: '淘旧物', description: '失去 45 铜钱，获得一件遗物。', effects: [{ kind: 'loseGold', amount: 45 }, { kind: 'gainRandomRelic' }] }, { id: 'borrow', label: '赊账', description: '获得 70 铜钱，加入一张阴债。', effects: [{ kind: 'gainGold', amount: 70 }, { kind: 'gainCurse', cardId: 'spirit_debt' }] }, { id: 'watch', label: '只看不买', description: '获得一张随机牌。', effects: [{ kind: 'gainRandomCard' }] }] },
+  { id: 'broken_temple', title: '破庙避雨', body: '泥神像半边脸还在笑，香炉里有未熄的红。', choices: [{ id: 'pray', label: '上香', description: '治疗 12 点生命。', effects: [{ kind: 'heal', amount: 12 }] }, { id: 'scrape_gold', label: '刮金粉', description: '获得 45 铜钱，加入一张破誓。', effects: [{ kind: 'gainGold', amount: 45 }, { kind: 'gainCurse', cardId: 'broken_oath' }] }] },
+  { id: 'name_table', title: '无名碑', body: '碑上空无一字，指尖却摸到自己的生辰。', choices: [{ id: 'carve', label: '刻新名', description: '最大生命 +7，失去 7 点生命。', effects: [{ kind: 'gainMaxHp', amount: 7 }, { kind: 'loseHp', amount: 7 }] }, { id: 'wipe', label: '抹去旧字', description: '移除一张牌。', effects: [{ kind: 'removeCard' }] }] },
+  { id: 'paper_bridge', title: '纸桥', body: '一座白纸桥横在黑水上，桥下没有倒影。', choices: [{ id: 'cross', label: '过桥', description: '获得一张罕见牌，失去 4 点生命。', effects: [{ kind: 'gainRandomCard', rarity: 'uncommon' }, { kind: 'loseHp', amount: 4 }] }, { id: 'burn', label: '烧桥', description: '获得 22 铜钱。', effects: [{ kind: 'gainGold', amount: 22 }] }] },
+  { id: 'red_lantern', title: '红灯谜', body: '门楼下挂着一盏红灯，灯面写着会动的谜。', choices: [{ id: 'solve', label: '解谜', description: '抽得一张稀有牌。', effects: [{ kind: 'gainRandomCard', rarity: 'rare' }] }, { id: 'tear', label: '撕灯', description: '获得 35 铜钱，失去 5 点生命。', effects: [{ kind: 'gainGold', amount: 35 }, { kind: 'loseHp', amount: 5 }] }] },
+  { id: 'coffin_inn', title: '棺材客栈', body: '掌柜说上房已满，只剩一口空棺，睡下便能梦见明日。', choices: [{ id: 'sleep', label: '睡棺', description: '治疗 18 点生命，加入一张梦魇。', effects: [{ kind: 'heal', amount: 18 }, { kind: 'gainCurse', cardId: 'haunted_dream' }] }, { id: 'sit', label: '坐到天明', description: '升级一张随机牌。', effects: [{ kind: 'upgradeRandom' }] }] },
+  { id: 'blind_scribe', title: '盲书生', body: '他请你念一页看不见的书，并说每个字都算数。', choices: [{ id: 'read', label: '照念', description: '获得一张随机牌，最大生命 +3。', effects: [{ kind: 'gainRandomCard' }, { kind: 'gainMaxHp', amount: 3 }] }, { id: 'refuse', label: '合书', description: '净得 20 铜钱。', effects: [{ kind: 'gainGold', amount: 20 }] }] },
+  { id: 'ash_river', title: '灰河摆渡', body: '船夫伸手要渡资，掌心全是冷灰。', choices: [{ id: 'pay', label: '付钱', description: '失去 25 铜钱，获得一件遗物。', effects: [{ kind: 'loseGold', amount: 25 }, { kind: 'gainRandomRelic' }] }, { id: 'row', label: '自己划', description: '失去 10 点生命，升级一张随机牌。', effects: [{ kind: 'loseHp', amount: 10 }, { kind: 'upgradeRandom' }] }] },
+  { id: 'borrowed_face', title: '借脸人', body: '无脸客请你借他一刻钟面目，报酬摆在袖中。', choices: [{ id: 'lend', label: '借脸', description: '获得 60 铜钱，加入一张血价。', effects: [{ kind: 'gainGold', amount: 60 }, { kind: 'gainCurse', cardId: 'blood_price' }] }, { id: 'deny', label: '拒绝', description: '获得 6 点最大生命。', effects: [{ kind: 'gainMaxHp', amount: 6 }] }] },
+  { id: 'old_exorcist', title: '老法师', body: '老人把破竹箱推到你面前，说只剩最后几道真符。', choices: [{ id: 'learn', label: '学符', description: '获得一张符箓牌。', effects: [{ kind: 'gainCard', cardId: 'talisman_chain' }] }, { id: 'repair', label: '补箱', description: '失去 20 铜钱，移除一张牌。', effects: [{ kind: 'loseGold', amount: 20 }, { kind: 'removeCard' }] }, { id: 'bow', label: '拜别', description: '治疗 8 点生命。', effects: [{ kind: 'heal', amount: 8 }] }] },
+  { id: 'ancient_tree', title: '古树精', body: '千年老树开口说话，树干上刻满了年月。', choices: [{ id: 'listen', label: '聆听', description: '获得一件稀有遗物，失去 10 点生命。', effects: [{ kind: 'gainRandomRelic', rarity: 'rare' }, { kind: 'loseHp', amount: 10 }] }, { id: 'water', label: '浇水', description: '获得 15 点最大生命。', effects: [{ kind: 'gainMaxHp', amount: 15 }] }, { id: 'leave_quick', label: '速退', description: '获得 25 铜钱。', effects: [{ kind: 'gainGold', amount: 25 }] }] },
+  { id: 'ghost_festival', title: '盂兰盆会', body: '河边摆满了供品，孤魂野鬼们正在享用。', choices: [{ id: 'offer', label: '献祭', description: '失去 50 铜钱，获得一件遗物。', effects: [{ kind: 'loseGold', amount: 50 }, { kind: 'gainRandomRelic' }] }, { id: 'join', label: '共饮', description: '治疗 20 点生命，加入一张醉鬼。', effects: [{ kind: 'heal', amount: 20 }, { kind: 'gainCurse', cardId: 'drunk_ghost' }] }, { id: 'watch', label: '旁观', description: '获得一张随机牌。', effects: [{ kind: 'gainRandomCard' }] }] },
+  { id: 'abandoned_child', title: '弃婴', body: '草丛里传来婴儿的啼哭，襁褓上绣着奇怪的图案。', choices: [{ id: 'take', label: '抱走', description: '获得 3 张药草牌。', effects: [{ kind: 'gainCard', cardId: 'healing_herb', count: 3 }] }, { id: 'leave', label: '离开', description: '获得 10 点最大生命，加入一张孽障。', effects: [{ kind: 'gainMaxHp', amount: 10 }, { kind: 'gainCurse', cardId: 'sin' }] }] },
+  { id: 'treasure_chest', title: '宝箱', body: '破旧的宝箱半开着，里面似乎有什么在闪光。', choices: [{ id: 'open', label: '开箱', description: '获得 40 铜钱和一张随机牌。', effects: [{ kind: 'gainGold', amount: 40 }, { kind: 'gainRandomCard' }] }, { id: 'check', label: '检查', description: '获得一件普通遗物。', effects: [{ kind: 'gainRandomRelic', rarity: 'common' }] }] },
+  { id: 'crossroads', title: '三岔口', body: '三条路通向不同的方向，路口立着一块无字碑。', choices: [{ id: 'left', label: '左行', description: '获得 30 铜钱。', effects: [{ kind: 'gainGold', amount: 30 }] }, { id: 'right', label: '右行', description: '获得一张稀有牌。', effects: [{ kind: 'gainRandomCard', rarity: 'rare' }] }, { id: 'middle', label: '直行', description: '治疗 15 点生命。', effects: [{ kind: 'heal', amount: 15 }] }] },
+  { id: 'ghost_doctor', title: '鬼医', body: '一位穿着黑衣的医生坐在路边，药箱上画着骷髅。', choices: [{ id: 'heal', label: '求诊', description: '失去 35 铜钱，治疗 25 点生命。', effects: [{ kind: 'loseGold', amount: 35 }, { kind: 'heal', amount: 25 }] }, { id: 'learn', label: '学医', description: '获得 2 张草药牌。', effects: [{ kind: 'gainCard', cardId: 'healing_herb', count: 2 }] }] },
+  { id: 'haunted_mirror', title: '魔镜', body: '一面古老的铜镜立在墙角，镜中的你似乎在微笑。', choices: [{ id: 'stare', label: '凝视', description: '获得 2 层力量，失去 8 点生命。', effects: [{ kind: 'applyPlayerStatus', status: 'strength', amount: 2 }, { kind: 'loseHp', amount: 8 }] }, { id: 'break', label: '打碎', description: '获得 50 铜钱。', effects: [{ kind: 'gainGold', amount: 50 }] }, { id: 'ask', label: '提问', description: '获得一张罕见牌。', effects: [{ kind: 'gainRandomCard', rarity: 'uncommon' }] }] },
+  { id: 'paper_umbrella', title: '纸伞精', body: '雨中飘来一把白纸伞，伞下无人却自行不倒。', choices: [{ id: 'take', label: '拾取', description: '获得一把纸伞遗物。', effects: [{ kind: 'gainRandomRelic' }] }, { id: 'ignore', label: '不理', description: '获得 20 铜钱。', effects: [{ kind: 'gainGold', amount: 20 }] }] },
+  { id: 'ghost_boat', title: '幽灵船', body: '河面上漂着一艘空船，桅杆上挂满了白灯笼。', choices: [{ id: 'board', label: '登船', description: '获得 60 铜钱和一张阴债。', effects: [{ kind: 'gainGold', amount: 60 }, { kind: 'gainCurse', cardId: 'spirit_debt' }] }, { id: 'push', label: '推走', description: '治疗 15 点生命。', effects: [{ kind: 'heal', amount: 15 }] }] },
+  { id: 'bone_field', title: '白骨地', body: '田里埋着无数白骨，稻穗却长得异常金黄。', choices: [{ id: 'harvest', label: '收割', description: '获得 80 铜钱，失去 10 点生命。', effects: [{ kind: 'gainGold', amount: 80 }, { kind: 'loseHp', amount: 10 }] }, { id: 'bury', label: '掩埋', description: '获得 8 点最大生命。', effects: [{ kind: 'gainMaxHp', amount: 8 }] }] },
+  { id: 'red_string', title: '红线', body: '地上散落着未断的红线，每根都连着看不清的东西。', choices: [{ id: 'follow', label: '顺着走', description: '遇见一位幽灵新娘，获得一件遗物。', effects: [{ kind: 'gainRandomRelic' }] }, { id: 'cut', label: '剪断', description: '失去 15 点生命，升级一张随机牌。', effects: [{ kind: 'loseHp', amount: 15 }, { kind: 'upgradeRandom' }] }] },
+  { id: 'ink_demon', title: '墨妖', body: '砚台里爬出一团黑墨，渐渐凝成一个字。', choices: [{ id: 'read', label: '辨认', description: '获得一张稀有牌。', effects: [{ kind: 'gainRandomCard', rarity: 'rare' }] }, { id: 'smear', label: '涂掉', description: '获得 40 铜钱。', effects: [{ kind: 'gainGold', amount: 40 }] }, { id: 'absorb', label: '吸收', description: '获得 3 层力量，失去 5 点生命。', effects: [{ kind: 'applyPlayerStatus', status: 'strength', amount: 3 }, { kind: 'loseHp', amount: 5 }] }] },
+  { id: 'bone_well', title: '枯骨井', body: '井口堆满了新鲜的土，隐约闻到腐朽的气息。', choices: [{ id: 'dig', label: '挖掘', description: '获得一件遗物，可能有代价。', effects: [{ kind: 'gainRandomRelic' }] }, { id: 'fill', label: '填井', description: '治疗 20 点生命。', effects: [{ kind: 'heal', amount: 20 }] }] },
+  { id: 'ghost_bell', title: '鬼丧钟', body: '远处传来丧钟声，却看不见敲钟的人。', choices: [{ id: 'answer', label: '回应', description: '获得一张随机牌，损失 30 铜钱。', effects: [{ kind: 'gainRandomCard' }, { kind: 'loseGold', amount: 30 }] }, { id: 'hide', label: '躲避', description: '获得 2 层敏捷。', effects: [{ kind: 'applyPlayerStatus', status: 'dexterity', amount: 2 }] }] },
+  { id: 'paper_horses', title: '纸马铺', body: '街边摆满了纸扎的马，马背上骑着看不见的骑士。', choices: [{ id: 'buy', label: '购买', description: '失去 50 铜钱，获得一件稀有遗物。', effects: [{ kind: 'loseGold', amount: 50 }, { kind: 'gainRandomRelic', rarity: 'rare' }] }, { id: 'browse', label: '浏览', description: '获得一张随机牌。', effects: [{ kind: 'gainRandomCard' }] }] },
+  { id: 'ghost挡住了路', title: '拦路鬼', body: '一个模糊的身影站在路中间，伸出手索要过路费。', choices: [{ id: 'pay', label: '付钱', description: '失去 20 铜钱。', effects: [{ kind: 'loseGold', amount: 20 }] }, { id: 'fight', label: '驱赶', description: '失去 15 点生命，获得 35 铜钱。', effects: [{ kind: 'loseHp', amount: 15 }, { kind: 'gainGold', amount: 35 }] }, { id: 'talk', label: '交谈', description: '获得一张随机牌。', effects: [{ kind: 'gainRandomCard' }] }] },
+  { id: 'will_o_wisp', title: '鬼火', body: '幽蓝的火焰在前方跳动，似乎在指引什么。', choices: [{ id: 'follow', label: '跟随', description: '发现一个宝箱，获得 50 铜钱。', effects: [{ kind: 'gainGold', amount: 50 }] }, { id: 'ignore', label: '无视', description: '治疗 10 点生命。', effects: [{ kind: 'heal', amount: 10 }] }] },
+  { id: 'ghost_tomb', title: '古墓', body: '一座被盗的古墓，棺椁旁散落着发黄的符纸。', choices: [{ id: 'explore', label: '探索', description: '获得一件遗物，失去 8 点生命。', effects: [{ kind: 'gainRandomRelic' }, { kind: 'loseHp', amount: 8 }] }, { id: 'pray', label: '祭拜', description: '治疗 15 点生命。', effects: [{ kind: 'heal', amount: 15 }] }] },
+  { id: 'paper_lantern', title: '许愿灯', body: '天灯缓缓升起，上面写满了看不清的名字。', choices: [{ id: 'light', label: '放灯', description: '治疗 25 点生命。', effects: [{ kind: 'heal', amount: 25 }] }, { id: 'write', label: '写下名字', description: '获得 5 点最大生命，可能有代价。', effects: [{ kind: 'gainMaxHp', amount: 5 }] }] }
+];
+
+export const CARD_BY_ID = Object.fromEntries(CARD_DEFS.map((card) => [card.id, card])) as Record<string, CardDef>;
+export const ENEMY_BY_ID = Object.fromEntries(ENEMY_DEFS.map((enemy) => [enemy.id, enemy])) as Record<string, EnemyDef>;
+export const RELIC_BY_ID = Object.fromEntries(RELIC_DEFS.map((relic) => [relic.id, relic])) as Record<string, RelicDef>;
+export const EVENT_BY_ID = Object.fromEntries(EVENT_DEFS.map((event) => [event.id, event])) as Record<string, EventDef>;
+
+export const STARTER_DECK = [
+  'taomu_sword',
+  'taomu_sword',
+  'taomu_sword',
+  'taomu_sword',
+  'taomu_sword',
+  'paper_guard',
+  'paper_guard',
+  'paper_guard',
+  'paper_guard',
+  'breath_focus'
+];
+
+export const POTION_DEFS: PotionDef[] = [
+  { id: 'healing_potion', name: '疗伤露', description: '恢复 20 点生命', type: 'heal', potency: 20, color: '#ff6b6b' },
+  { id: 'greater_healing', name: '大疗伤露', description: '恢复 40 点生命', type: 'heal', potency: 40, color: '#ee5a5a' },
+  { id: 'strength_potion', name: '增力药水', description: '获得 2 层力量', type: 'buff', potency: 2, color: '#ff9f43' },
+  { id: 'dexterity_potion', name: '敏捷药水', description: '获得 2 层敏捷', type: 'buff', potency: 2, color: '#26de81' },
+  { id: 'energy_potion', name: '充能露', description: '获得 2 点能量', type: 'energy', potency: 2, color: '#a55eea' },
+  { id: 'draw_potion', name: '提神饮', description: '抽 3 张牌', type: 'draw', potency: 3, color: '#4b7bec' },
+  { id: 'fire_bomb', name: '火油弹', description: '造成 15 点伤害', type: 'damage', potency: 15, color: '#eb3b5a' },
+  { id: 'cleanse_potion', name: '净心露', description: '移除所有负面状态', type: 'cleanse', potency: 0, color: '#45aaf2' },
+  { id: 'weak_potion', name: '衰化剂', description: '敌人获得 2 层虚弱', type: 'buff', potency: 2, color: '#686de0' },
+  { id: 'poison_potion', name: '蛊毒', description: '敌人获得 10 层中毒', type: 'buff', potency: 10, color: '#2d3436' }
+];
+
+export const POTION_BY_ID = Object.fromEntries(POTION_DEFS.map((potion) => [potion.id, potion])) as Record<string, PotionDef>;
+
+export const STARTER_POTION_SLOTS = 3;
